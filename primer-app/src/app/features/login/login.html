@@ -1,0 +1,25 @@
+<section class="login_background">
+    <div class="login_container">
+        <h2 class="login-title">Inicia Sesión</h2>
+        <form [formGroup]="userForm" (ngSubmit)="userLogin()" class="form">
+            <label class="form-label" for="usuario">Usuario</label>
+            <input formControlName="Nombre" class="form-input" name="usuario" id="usuario" type="text">
+            @if(userForm.get('Nombre')?.errors?.['minlength'] && userForm.get('Nombre')?.touched){
+                <p class="input-error">El campo nombre debe tener mínimo 3 caracteres </p>
+            }@else if(userForm.get('Nombre')?.errors?.['required'] && userForm.get('Nombre')?.touched){
+                <p class="input-error">El campo nombre es obligatorio</p>
+            }
+            <label class="form-label" for="password">Password</label>
+            <input formControlName="Password" id="password" class="form-input" name="password" type="password">
+            @if(userForm.get('Password')?.errors?.['minlength'] && userForm.get('Password')?.touched){
+                <p class="input-error">El campo password debe tener mínimo 3 caracteres </p>
+            }@else if(userForm.get('Password')?.errors?.['required'] && userForm.get('Password')?.touched){
+                <p class="input-error">El campo password es obligatorio</p>
+            }
+            @if(errorMessage()){
+                <p class="input-error">{{errorMessage()}}</p>
+            }
+            <button type="submit">Iniciar Sesión</button>
+        </form>
+    </div>
+</section>

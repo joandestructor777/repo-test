@@ -1,0 +1,36 @@
+.footer-container {
+    background: var(--logo-gradient);
+    width: 100%;
+    display: block;
+    position: sticky;
+    bottom: 0;
+    padding: 6px;
+    justify-content: space-between;
+}
+
+.footer-container-grid{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.footer-img-container {
+    width: 30px;
+}
+
+.footer-img {
+    width: 100%;
+}
+
+    .footer-data-container {
+        display: flex;
+        width: 100%;
+        gap: 2rem;
+    }
+
+    .footer-data {
+        color: #fff;
+        display: inline;
+        font-weight: bolder;
+        white-space: nowrap;
+    }

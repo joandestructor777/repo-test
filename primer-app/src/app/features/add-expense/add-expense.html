@@ -1,0 +1,58 @@
+<section class="addExpense-modalWindow-container">
+    <div class="addExpense-modalWindow-input-container">
+        
+        <div class="addExpense-modalWindow-title-container">
+            <h2 class="addExpense-modalWindow-title">{{formMessage}}</h2>
+        </div>
+
+        <form 
+            (ngSubmit)="changeExpenseList(sendType)" 
+            class="addExpense-modalWindow-form" 
+            [formGroup]="formAddExpense">
+
+            <div class="addExpense-modalWindow-description-container">
+                <label>
+                    Descripcion   
+                    <input formControlName="description" type="text">
+                </label>
+
+                @if(formAddExpense.get('description')?.touched && formAddExpense.get('description')?.invalid){
+                    <p style="text-align:center">Este campo es obligatorio</p>
+                }
+            </div>
+
+            <div class="addExpense-modalWindow-amount-container">
+                <label>
+                    Monto   
+                    <input formControlName="amount" type="number">
+                </label>
+
+                <label>
+                    Fecha   
+                    <input formControlName="date" type="date">
+                </label>
+            </div>
+
+            <div class="addExpense-modalWindow-category-container">
+                <label>
+                    Categoría
+                    <select formControlName="category">
+                        <option value="">Selecciona una categoría</option>
+                        <option value="comida">🍔 Comida</option>
+                        <option value="transporte">🚗 Transporte</option>
+                        <option value="diversión">🎮 Diversión</option>
+                        <option value="facturas">🧾 Facturas</option>
+                        <option value="hogar">🏠 Hogar</option>
+                        <option value="otros">📦 Otros</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="addExpense-modalWindow-send-container">
+                <button type="button" (click)="goBack()" class="sendButton">Cancelar</button>
+                <button type="submit" class="sendButton">{{sendType}}</button>
+            </div>
+
+        </form>
+    </div>
+</section>

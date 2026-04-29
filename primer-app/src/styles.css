@@ -1,0 +1,22 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: monospace;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden; 
+}
+
+:root{
+    --color-principal: #0f0f0f;
+    --color-gris:#303030;
+    --color-naranja: #F7971E;
+    --color-morado: #8E3A8F;
+    --color-morado-oscuro: #6A2C70;
+    --color-morado-claro: #B24592;
+    --logo-gradient: linear-gradient(135deg, #993f3f, #550080);
+
+}

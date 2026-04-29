@@ -1,0 +1,39 @@
+<section class="expense-list-container">
+    <div class="expense-list-header">
+        <div class="expense-list-title">
+            <h2>Lista de gastos</h2>
+            <p>Administra tus movimientos diarios y ten un mejor orden en tu vida</p>
+        </div>
+        <div class="expense-list-button-add-container">
+            <button (click)="addExpenseModal()" class="expense-list-button-add">Añadir Ingreso</button>
+        </div>
+    </div>
+    <div class="expense-list-content">
+        <table class="expense-list-table">
+                <tr class="expense-list-tablerow-head">
+                    <th class="expense-list-tableminihead">ID</th>
+                    <th class="expense-list-tableminihead">Descripcion</th>
+                    <th class="expense-list-tableminihead">Monto</th>
+                    <th class="expense-list-tableminihead">Fecha de Gasto</th>
+                    <th class="expense-list-tableminihead">Categoria</th>
+                    <th class="expense-list-tableminihead">Acciones</th>
+                </tr>
+            @for(expense of expenses(); track expense.id){
+                <tr class="expense-list-tablerow">
+                    <td class="expense-list-description"><strong>{{expense.id}}</strong></td>
+                    <td class="expense-list-description">{{expense.description}}</td>
+                    <td class="expense-list-description"><strong>${{expense.amount}}</strong></td>
+                    <td class="expense-list-description">{{expense.date}}</td>
+                    <td class="expense-list-description">
+                        <p [ngStyle]="{'background-color': categoryColorOptions[expense.category.toLowerCase()]}" class="expense-list-description-category">{{expense.category}}</p>
+                    </td>
+                    <td class="expense-list-description">
+                        <mat-icon (click)="deleteExpense(expense.id)">delete</mat-icon>
+                        <mat-icon (click)="updateExpenseModal(expense.id)" >edit</mat-icon> 
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+    <router-outlet></router-outlet>
+</section>
