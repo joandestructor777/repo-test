@@ -1,14 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Expenses } from './expenseService';
+import { ExpenseService } from './expenseService';
 
 describe('Expenses', () => {
-  let service: Expenses;
+  let service: ExpenseService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Expenses);
+    service = TestBed.inject(ExpenseService);
   });
+
+  afterEach(()=>{
+  })
 
   it('should be created', () => {
     expect(service).toBeTruthy();

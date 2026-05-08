@@ -16,7 +16,21 @@ describe('Footer', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+  test('El footer debe contener el texto Privacidad en su interiror', ()=>{
+    const compiled = fixture.nativeElement as HTMLElement;  
+    const privacityText = compiled.querySelectorAll('.footer-data');
+    expect(privacityText[1].textContent).toContain('Privacidad');
+  })
+
+  test('El footer debe contener el texto OpiTechnology en su interior', ()=>{
+    const compiled = fixture.nativeElement as HTMLElement;  
+    const privacityText = compiled.querySelectorAll('.footer-data');
+    expect(privacityText[2].textContent).toContain('OpiTechnology');
+  })
+
+  test('El footer debe contener el número de telefono de Opi en su interior', ()=>{
+    const compiled = fixture.nativeElement as HTMLElement;  
+    const privacityText = compiled.querySelectorAll('.footer-data');
+    expect(privacityText[3].textContent).toContain('123 456 789');
+  })
 });

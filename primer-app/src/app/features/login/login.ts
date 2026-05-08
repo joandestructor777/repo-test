@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { ReactiveFormsModule,FormGroup,FormControl, Validators, FormControlName } from '@angular/forms';
+import { ReactiveFormsModule,FormGroup,FormControl, Validators, FormBuilder, Form } from '@angular/forms';
 import { AuthService } from '../../core/services/authService';
 import { Router } from '@angular/router';
 
@@ -10,18 +10,20 @@ import { Router } from '@angular/router';
   styleUrl: './login.css',
 })
 export class Login {
-  userForm = new FormGroup({
-    Nombre : new FormControl('', [Validators.required, Validators.minLength(3)]),
-    Password : new FormControl('', [Validators.required, Validators.minLength(3)])
-  })
-
-  // signal para ver el campo inválido
   errorMessage = signal<string>('');
+  userForm!: FormGroup;
 
   constructor(
     private authService : AuthService,
-    private router : Router
-  ){}
+    private router : Router,
+    private fb : FormBuilder
+  ){
+    this.userForm = this.fb.group({
+    Nombre : ['', [Validators.required, Validators.minLength(3)]],
+    Password : ['', [Validators.required, Validators.minLength(3)]]
+  })
+  }
+
 
   userLogin(){
     if(this.userForm.invalid) return;

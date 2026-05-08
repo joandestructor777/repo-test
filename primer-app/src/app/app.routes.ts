@@ -1,7 +1,5 @@
 import { Routes } from '@angular/router';
 import { Layout } from './features/layout/layout/layout';
-import { Login } from './features/login/login';
-import { ExpenseList } from './features/expense-list/expense-list';
 import { authGuard } from './core/guards/auth-guard';
 import { canDeactivateGuard } from './core/guards/can-deactivate-guard';
 

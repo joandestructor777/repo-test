@@ -16,7 +16,23 @@ describe('AddExpense', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+  test('sendType should have Agregar', ()=>{
+    expect(component.sendType).toContain('Agregar');
+  })
+
+  test('formulario deberia comenzar siendo inválido', () => {
+    expect(component.formAddExpense.invalid).toBeTruthy();
+  })
+
+  test('El formulario debe ser valido al llenarse por completo', ()=>{
+
+    component.formAddExpense.setValue({
+      description: 'Gasto de prueba',
+      amount: '10000',
+      date: '2024-06-01',
+      category: 'Comida'
+    })
+    
+    expect(component.formAddExpense.valid).toBeTruthy();
+  })
 });

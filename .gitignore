@@ -1,0 +1,135 @@
+# =========================
+# DEPENDENCIAS NODE
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# =========================
+# ANGULAR
+# =========================
+/dist/
+/dist-ssr/
+/out-tsc/
+/tmp/
+/cache/
+
+.angular/
+.angular/cache/
+.angular/cache/**
+
+# Angular builds
+*.ngsummary.json
+*.ngfactory.ts
+
+# =========================
+# TYPESCRIPT
+# =========================
+*.tsbuildinfo
+
+# =========================
+# ENTORNO (.env)
+# =========================
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# =========================
+# BACKEND NODE (EXPRESS)
+# =========================
+logs/
+*.log
+
+uploads/
+uploads/**
+
+# =========================
+# PYTHON / SPARK
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.Python
+env/
+venv/
+.venv/
+
+pip-log.txt
+pip-delete-this-directory.txt
+
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Spark / PySpark
+*.crc
+metastore_db/
+spark-warehouse/
+derby.log
+
+# =========================
+# DATA / ARCHIVOS GRANDES
+# =========================
+*.csv
+*.parquet
+*.jsonl
+*.h5
+*.pkl
+
+# =========================
+# VISUAL STUDIO CODE
+# =========================
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# =========================
+# SISTEMA OPERATIVO
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# WINDOWS
+# =========================
+$RECYCLE.BIN/
+ehthumbs.db
+
+# =========================
+# DOCKER
+# =========================
+docker-compose.override.yml
+.docker/
+
+# =========================
+# TEST / COVERAGE
+# =========================
+coverage/
+*.lcov
+
+# =========================
+# BUILD OUTPUTS GENERALES
+# =========================
+build/
+*.bak
+*.swp
+*.swo
+
+# =========================
+# IDEs EXTRA
+# =========================
+.idea/
+*.iml

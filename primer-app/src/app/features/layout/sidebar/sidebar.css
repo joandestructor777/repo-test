@@ -55,3 +55,19 @@
         filter: brightness(1.5);
     }
 }
+
+.sidebar-user-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+mat-icon{
+    color:#fff;
+    cursor: pointer;
+
+    &:hover{
+        scale: 1.1;
+    }
+}

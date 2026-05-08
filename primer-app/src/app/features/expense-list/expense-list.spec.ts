@@ -16,7 +16,16 @@ describe('ExpenseList', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+  test('sendType deberia ser un string vacío', ()=>{
+    expect(component.sendType).toBe('');
+  })
+
+  test('La ventana modal debe ser vacía inicialmente', ()=>{
+    expect(component.openedAddExpense).toBeFalsy();
+  })
+
+  test('editingId debe ser null inicialmente', ()=>{
+    expect(component.editingId).toBeNull();
+  })
+
 });
